@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - KTU_Vibes</title>
+    <link rel="stylesheet" href="css/style.css">
+     <script src="https://kit.fontawesome.com/0ab40750fd.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">KTU_Vibes</div>
+            <div class="navbar-search">
+                <span class="search-icon"></span>
+                <input type="text" placeholder="Search KTU_Vibes...">
+            </div>
+            <div class="navbar-actions">
+                <button class="icon-btn" onclick="window.location.href='index.html'">
+                  <i class="fa-solid fa-house"></i>
+                </button>
+                <button class="icon-btn" onclick="window.location.href='friends.html'">
+                  <i class="fa-solid fa-friends"></i>
+                </button>
+                <button class="icon-btn" onclick="window.location.href='messages.html'">
+                    <i class="fa-solid fa-comment"></i>
+                </button>
+                <button class="icon-btn" onclick="window.location.href='notifications.html'" style="background: var(--secondary);">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="icon-btn" onclick="window.location.href='groups.html'">
+                    <i class="fa-solid fa-users"></i>
+                </button>
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=1877f2&color=fff" alt="Avatar" class="avatar" onclick="window.location.href='profile.html'">
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== NOTIFICATIONS CONTENT ===== -->
+    <div class="container" style="margin-top: 16px;">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h2 style="margin-bottom: 16px;">Notifications</h2>
+            
+            <!-- Notification Tabs -->
+            <div style="display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border-color);">
+                <button class="btn" style="border-bottom: 3px solid var(--primary); border-radius: 0; padding: 12px 16px; font-weight: 600;">All</button>
+                <button class="btn" style="border-radius: 0; padding: 12px 16px; color: var(--text-secondary);">Unread</button>
+                <button class="btn" style="border-radius: 0; padding: 12px 16px; color: var(--text-secondary);">Read</button>
+            </div>
+
+            <!-- Notifications List -->
+            <div class="card">
+                <div class="notification-item unread" onclick="markAsRead(this)">
+                    <div class="notification-icon" style="background: #e7f3ff;">
+                        
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">
+                            <strong>Jane Smith</strong> accepted your friend request.
+                        </div>
+                        <div class="notification-time">2 minutes ago</div>
+                    </div>
+                    <span style="color: var(--primary); font-size: 0.75rem;">New</span>
+                </div>
+
+                <div class="notification-item unread" onclick="markAsRead(this)">
+                    <div class="notification-icon" style="background: #fce4ec;">
+                        
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">
+                            <strong>Mike Johnson</strong> liked your post.
+                        </div>
+                        <div class="notification-time">15 minutes ago</div>
+                    </div>
+                    <span style="color: var(--primary); font-size: 0.75rem;">New</span>
+                </div>
+
+                <div class="notification-item unread" onclick="markAsRead(this)">
+                    <div class="notification-icon" style="background: #e8f5e9;">
+                        
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">
+                            <strong>Sarah Wilson</strong> commented on your photo.
+                        </div>
+                        <div class="notification-time">1 hour ago</div>
+                    </div>
+                    <span style="color: var(--primary); font-size: 0.75rem;">New</span>
+                </div>
+
+                <div class="notification-item" onclick="markAsRead(this)">
+                    <div class="notification-icon" style="background: #fff3e0;">
+                        
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">
+                            <strong>Tom Brown</strong> sent you a friend request.
+                        </div>
+                        <div class="notification-time">3 hours ago</div>
+                    </div>
+                </div>
+
+                <div class="notification-item" onclick="markAsRead(this)">
+                    <div class="notification-icon" style="background: #f3e5f5;">
+                        
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">
+                            <strong>Emily Davis</strong> liked your comment.
+                        </div>
+                        <div class="notification-time">5 hours ago</div>
+                    </div>
+                </div>
+
+                <div class="notification-item" onclick="markAsRead(this)">
+                    <div class="notification-icon" style="background: #e0f7fa;">
+                        
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">
+                            <strong>Robert Wilson</strong> tagged you in a photo.
+                        </div>
+                        <div class="notification-time">1 day ago</div>
+                    </div>
+                </div>
+
+                <div class="notification-item" onclick="markAsRead(this)">
+                    <div class="notification-icon" style="background: #fce4ec;">
+                        
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-text">
+                            Today is <strong>Lisa Anderson's</strong> birthday! 🎉
+                        </div>
+                        <div class="notification-time">2 days ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function markAsRead(element) {
+            element.classList.remove('unread');
+            const badge = element.querySelector('span:last-child');
+            if (badge && badge.textContent === 'New') {
+                badge.remove();
+            }
+            
+            // Update badge count
+            const unreadCount = document.querySelectorAll('.notification-item.unread').length;
+            const badgeElement = document.querySelector('.badge');
+            if (badgeElement) {
+                if (unreadCount > 0) {
+                    badgeElement.textContent = unreadCount;
+                } else {
+                    badgeElement.remove();
+                }
+            }
+            
+            // Update header badge
+            const headerBadge = document.querySelector('.navbar-actions .badge');
+            if (headerBadge) {
+                const remaining = document.querySelectorAll('.notification-item.unread').length;
+                if (remaining > 0) {
+                    headerBadge.textContent = remaining;
+                } else {
+                    headerBadge.remove();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

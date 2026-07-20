@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - KTU_Vibes</title>
+    <link rel="stylesheet" href="css/style.css">
+     <script src="https://kit.fontawesome.com/0ab40750fd.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">KTU_Vibes</div>
+            <div class="navbar-search">
+                <span class="search-icon"></span>
+                <input type="text" placeholder="Search Facebook...">
+            </div>
+            <div class="navbar-actions">
+                <button class="icon-btn" onclick="window.location.href='index.html'">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+                <button class="icon-btn" onclick="window.location.href='friends.html'">
+                    <i class="fa-solid fa-user-friends"></i>
+                </button>
+                <button class="icon-btn" onclick="window.location.href='messages.html'" style="background: var(--secondary);">
+                   <i class="fa-solid fa-comment"></i>
+                </button>
+                <button class="icon-btn" onclick="window.location.href='notifications.html'">
+                     <i class="fa-solid fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="icon-btn" onclick="window.location.href='groups.html'">
+                    <i class="fa-solid fa-users"></i>
+                </button>
+                <img src="https://ui-avatars.com/api/?name=Emma+Leo&background=1877f2&color=fff" alt="Avatar" class="avatar" onclick="window.location.href='profile.html'">
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MESSAGES ===== -->
+    <div class="flex" style="height: calc(100vh - 60px);">
+        <!-- Message List -->
+        <div class="message-list">
+            <div style="padding: 12px 16px; border-bottom: 1px solid var(--border-color);">
+                <h3>Messages</h3>
+                <input type="text" placeholder="Search messages..." style="margin-top: 8px; padding: 8px 12px;">
+            </div>
+            
+            <div class="message-thread active" onclick="selectThread(this)">
+                <img src="https://ui-avatars.com/api/?name=Jane+Smith&background=e41e3f&color=fff" alt="Jane Smith" class="avatar">
+                <div class="thread-info">
+                    <div class="thread-name">Jane Smith</div>
+                    <div class="thread-preview">Hey! How are you doing?</div>
+                </div>
+                <div>
+                    <div class="thread-time">2m</div>
+                    <span class="unread-badge">3</span>
+                </div>
+            </div>
+
+            <div class="message-thread" onclick="selectThread(this)">
+                <img src="https://ui-avatars.com/api/?name=Mike+Johnson&background=42b72a&color=fff" alt="Mike Johnson" class="avatar">
+                <div class="thread-info">
+                    <div class="thread-name">Mike Johnson</div>
+                    <div class="thread-preview">The project is going great!</div>
+                </div>
+                <div>
+                    <div class="thread-time">1h</div>
+                </div>
+            </div>
+
+            <div class="message-thread" onclick="selectThread(this)">
+                <img src="https://ui-avatars.com/api/?name=Sarah+Wilson&background=f39c12&color=fff" alt="Sarah Wilson" class="avatar">
+                <div class="thread-info">
+                    <div class="thread-name">Sarah Wilson</div>
+                    <div class="thread-preview">See you at the meeting tomorrow</div>
+                </div>
+                <div>
+                    <div class="thread-time">3h</div>
+                </div>
+            </div>
+
+            <div class="message-thread" onclick="selectThread(this)">
+                <img src="https://ui-avatars.com/api/?name=Tom+Brown&background=2ecc71&color=fff" alt="Tom Brown" class="avatar">
+                <div class="thread-info">
+                    <div class="thread-name">Tom Brown</div>
+                    <div class="thread-preview">Thanks for the help!</div>
+                </div>
+                <div>
+                    <div class="thread-time">1d</div>
+                </div>
+            </div>
+
+            <div class="message-thread" onclick="selectThread(this)">
+                <img src="https://ui-avatars.com/api/?name=Emily+Davis&background=9b59b6&color=fff" alt="Emily Davis" class="avatar">
+                <div class="thread-info">
+                    <div class="thread-name">Emily Davis</div>
+                    <div class="thread-preview">Can you review my code?</div>
+                </div>
+                <div>
+                    <div class="thread-time">2d</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <img src="https://ui-avatars.com/api/?name=Jane+Smith&background=e41e3f&color=fff" alt="Jane Smith" class="avatar avatar-lg">
+                <div>
+                    <div style="font-weight: 600; font-size: 1.0625rem;">Jane Smith</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary);">Online</div>
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 8px;">
+                    <button class="icon-btn">📞</button>
+                    <button class="icon-btn">📹</button>
+                    <button class="icon-btn">⋯</button>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message received">
+                    <div class="message-bubble">
+                        <div>Hey John! How are you doing today?</div>
+                        <div class="message-time">10:30 AM</div>
+                    </div>
+                </div>
+                <div class="chat-message sent">
+                    <div class="message-bubble">
+                        <div>Hey Jane! I'm doing great, thanks for asking! </div>
+                        <div class="message-time">10:32 AM</div>
+                    </div>
+                </div>
+                <div class="chat-message received">
+                    <div class="message-bubble">
+                        <div>That's wonderful to hear! I saw your latest project update, it looks amazing!</div>
+                        <div class="message-time">10:33 AM</div>
+                    </div>
+                </div>
+                <div class="chat-message sent">
+                    <div class="message-bubble">
+                        <div>Thank you! I'm really excited about it. Would love to get your feedback sometime.</div>
+                        <div class="message-time">10:35 AM</div>
+                    </div>
+                </div>
+                <div class="chat-message received">
+                    <div class="message-bubble">
+                        <div>I'd be happy to help! When are you free to chat about it?</div>
+                        <div class="message-time">10:36 AM</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input">
+                <input type="text" placeholder="Type a message..." id="messageInput" onkeypress="handleMessageSend(event)">
+                <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let activeThread = null;
+
+        function selectThread(element) {
+            // Remove active class from all threads
+            document.querySelectorAll('.message-thread').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Add active class to clicked thread
+            element.classList.add('active');
+            
+            // Update chat header
+            const avatar = element.querySelector('.avatar').src;
+            const name = element.querySelector('.thread-name').textContent;
+            document.querySelector('.chat-header .avatar-lg').src = avatar;
+            document.querySelector('.chat-header div div:first-child').textContent = name;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message sent fade-in';
+            messageDiv.innerHTML = `
+                <div class="message-bubble">
+                    <div>${message}</div>
+                    <div class="message-time">Just now</div>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            input.value = '';
+        }
+
+        function handleMessageSend(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Scroll to bottom on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        });
+    </script>
+</body>
+</html>

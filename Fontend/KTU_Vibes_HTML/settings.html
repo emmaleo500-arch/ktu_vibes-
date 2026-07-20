@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - KTU_Vibes</title>
+    <link rel="stylesheet" href="css/style.css">
+     <script src="https://kit.fontawesome.com/0ab40750fd.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">KTU_Vibes</div>
+            <div class="navbar-search">
+                <span class="search-icon"></span>
+                <input type="text" placeholder="Search KTU_Vibes...">
+            </div>
+            <div class="navbar-actions">
+                <button class="icon-btn" onclick="window.location.href='index.html'"></button>
+                <button class="icon-btn" onclick="window.location.href='friends.html'"></button>
+                <button class="icon-btn" onclick="window.location.href='messages.html'"></button>
+                <button class="icon-btn" onclick="window.location.href='notifications.html'">
+                    
+                    <span class="badge">3</span>
+                </button>
+                <button class="icon-btn" onclick="window.location.href='groups.html'">👤</button>
+                <img src="https://ui-avatars.com/api/?name=Emma+Leo&background=1877f2&color=fff" alt="Avatar" class="avatar" onclick="window.location.href='profile.html'">
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== SETTINGS CONTENT ===== -->
+    <div class="container" style="margin-top: 16px;">
+        <div class="flex" style="gap: 24px; align-items: flex-start;">
+            <!-- Settings Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-item active">
+                    <span></span>
+                    <span>General</span>
+                </div>
+                <div class="sidebar-item">
+                    <span></span>
+                    <span>Privacy</span>
+                </div>
+                <div class="sidebar-item">
+                    <span></span>
+                    <span>Notifications</span>
+                </div>
+                <div class="sidebar-item">
+                    <span></span>
+                    <span>Profile Visibility</span>
+                </div>
+                <div class="sidebar-item">
+                    <span></span>
+                    <span>Security</span>
+                </div>
+            </aside>
+
+            <!-- Settings Content -->
+            <main style="flex: 1;">
+                <h2 style="margin-bottom: 16px;">Account Settings</h2>
+                
+                <div class="card">
+                    <!-- Profile Information -->
+                    <div class="settings-section">
+                        <h3>Profile Information</h3>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500;">Name</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">John Doe</div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">Edit</button>
+                        </div>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500;">Email</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">john.doe@example.com</div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">Edit</button>
+                        </div>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500;">Bio</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">Full-Stack Developer | Tech Enthusiast | Coffee Lover ☕</div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">Edit</button>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Settings -->
+                    <div class="settings-section" style="margin-top: 24px;">
+                        <h3>Privacy Settings</h3>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500;">Profile Visibility</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">Who can see your profile?</div>
+                            </div>
+                            <select style="width: auto; padding: 6px 12px;">
+                                <option>Public</option>
+                                <option selected>Friends Only</option>
+                                <option>Only Me</option>
+                            </select>
+                        </div>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500;">Post Visibility</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">Default post privacy</div>
+                            </div>
+                            <select style="width: auto; padding: 6px 12px;">
+                                <option>Public</option>
+                                <option selected>Friends</option>
+                                <option>Only Me</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Notification Preferences -->
+                    <div class="settings-section" style="margin-top: 24px;">
+                        <h3>Notification Preferences</h3>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500;">Email Notifications</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">Receive notifications via email</div>
+                            </div>
+                            <div class="toggle active" onclick="toggleSwitch(this)"></div>
+                        </div>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500;">Push Notifications</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">Receive push notifications</div>
+                            </div>
+                            <div class="toggle active" onclick="toggleSwitch(this)"></div>
+                        </div>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500;">Message Notifications</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">Get notified for new messages</div>
+                            </div>
+                            <div class="toggle active" onclick="toggleSwitch(this)"></div>
+                        </div>
+                    </div>
+
+                    <!-- Security -->
+                    <div class="settings-section" style="margin-top: 24px;">
+                        <h3>Security</h3>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500;">Change Password</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">Update your password</div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">Change</button>
+                        </div>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500;">Two-Factor Authentication</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">Add an extra layer of security</div>
+                            </div>
+                            <div class="toggle" onclick="toggleSwitch(this)"></div>
+                        </div>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="settings-section" style="margin-top: 24px; border-top: 2px solid #dc3545; padding-top: 16px;">
+                        <h3 style="color: #dc3545;">Danger Zone</h3>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500; color: #dc3545;">Deactivate Account</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">Temporarily deactivate your account</div>
+                            </div>
+                            <button class="btn btn-danger btn-sm">Deactivate</button>
+                        </div>
+                        <div class="settings-row">
+                            <div>
+                                <div style="font-weight: 500; color: #dc3545;">Delete Account</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9375rem;">Permanently delete your account</div>
+                            </div>
+                            <button class="btn btn-danger btn-sm">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function toggleSwitch(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

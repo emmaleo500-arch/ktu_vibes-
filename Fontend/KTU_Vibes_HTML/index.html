@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTU_Vibes - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://kit.fontawesome.com/0ab40750fd.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">KTU_Vibes</div>
+            
+            <div class="navbar-search">
+                <span class="search-icon"></span>
+                <input type="text" placeholder="Search KTU_Vibes...">
+            </div>
+            
+            <div class="navbar-actions">
+                <button class="icon-btn" title="Home">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+                <button class="icon-btn" title="Friends">
+                    <i class="fa-solid fa-user-friends"></i>
+                </button>
+                <button class="icon-btn" title="Messages">
+                    <i class="fa-solid fa-comment"></i>
+                </button>
+                <button class="icon-btn" title="Notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="icon-btn" title="Groups">
+                    <i class="fa-solid fa-users"></i>
+                </button>
+                <div class="dropdown">
+                    <img src="https://ui-avatars.com/api/?name=Emma+Leo&background=1877f2&color=fff" alt="Avatar" class="avatar" onclick="toggleDropdown()">
+                    <div class="dropdown-menu" id="userDropdown">
+                        <div class="dropdown-item"> Profile</div>
+                        <div class="dropdown-item"> Settings</div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item" style="color: #dc3545;"> Log out</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container" style="margin-top: 16px;">
+        <div class="flex" style="gap: 24px; align-items: flex-start;">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-item active">
+                    <span class="icon"></span>
+                    <span>Home</span>
+                </div>
+                <div class="sidebar-item">
+                    <span class="icon">
+                        <i class="fa-solid fa-user-friends"></i>
+                    </span>
+                    <span>Friends</span>
+                </div>
+                <div class="sidebar-item">
+                    <span class="icon">
+                        <i class="fa-solid fa-comment"></i>
+                    </span>
+                    <span>Messages</span>
+                </div>
+                <div class="sidebar-item">
+                    <span class="icon">
+                        <i class="fa-solid fa-bell"></i>
+                    </span>
+                    <span>Notifications</span>
+                </div>
+                <div class="sidebar-item">
+                    <span class="icon">
+                        <i class="fa-solid fa-users"></i>
+                    </span>
+                    <span>Groups</span>
+                </div>
+                <div class="sidebar-item">
+                    <span class="icon">
+                        <i class="fa-solid fa-gear"></i>
+                    </span>
+                    <span>Settings</span>
+                </div>
+                <div class="sidebar-divider" style="height: 1px; background: var(--border-color); margin: 8px 0;"></div>
+                <div class="sidebar-item">
+                    <span class="icon">
+                        <i class="fa-solid fa-plus"></i>
+                    </span>
+                    <span>Create Page</span>
+                </div>
+            </aside>
+
+            <!-- Main Feed -->
+            <main style="flex: 1; max-width: 600px;">
+                <!-- Create Post -->
+                <div class="create-post">
+                    <div class="create-post-header">
+                        <img src="https://ui-avatars.com/api/?name=Emma+Leo&background=1877f2&color=fff" alt="Avatar" class="avatar">
+                        <input type="text" placeholder="What's on your mind, John?" id="postInput">
+                    </div>
+                    <hr class="create-post-divider">
+                    <div class="create-post-actions">
+                        <button class="action-btn"> Live video</button>
+                        <button class="action-btn"> Photo/Video</button>
+                        <button class="action-btn"> Feeling</button>
+                    </div>
+                </div>
+
+                <!-- Post 1 -->
+                <div class="post fade-in">
+                    <div class="post-header">
+                        <img src="https://ui-avatars.com/api/?name=Emma+Leo&background=1877f2&color=fff" alt="Emma Leo" class="avatar">
+                        <div>
+                            <div class="post-author">Emma Leo</div>
+                            <div class="post-time">2 hours ago</div>
+                        </div>
+                        <span style="margin-left: auto; color: var(--text-secondary); cursor: pointer;">⋯</span>
+                    </div>
+                    <div class="post-content">
+                        <p>Just finished building my new KTU_Vibes!  It's been an amazing journey learning full-stack development. Can't wait to share more updates!</p>
+                    </div>
+                    <div class="post-stats">
+                        <span> 24 likes</span>
+                        <span> 8 comments</span>
+                        <span> 5 shares</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn liked" onclick="toggleLike(this)">
+                            <span class="like-icon"></span> Like
+                        </button>
+                        <button class="action-btn" onclick="toggleComments(this)">
+                             Comment
+                        </button>
+                        <button class="action-btn"> Share</button>
+                    </div>
+                    <!-- Comments Section -->
+                    <div class="comments-section" style="display: none; margin-top: 12px;">
+                        <div class="comment">
+                            <img src="https://ui-avatars.com/api/?name=Ella+Noela&background=42b72a&color=fff" alt="Ella Noela" class="avatar avatar-sm">
+                            <div class="comment-body">
+                                <div class="comment-author">Ella Noela</div>
+                                <div class="comment-text">This looks amazing! Great work! </div>
+                                <div class="comment-time">1 hour ago</div>
+                            </div>
+                        </div>
+                        <div class="comment">
+                            <img src="https://ui-avatars.com/api/?name=Mike+Johnson&background=42b72a&color=fff" alt="Mike Johnson" class="avatar avatar-sm">
+                            <div class="comment-body">
+                                <div class="comment-author">Mike Johnson</div>
+                                <div class="comment-text">Can't wait to see the full version!</div>
+                                <div class="comment-time">30 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="comment-input">
+                            <img src="https://ui-avatars.com/api/?name=Emma+Leo&background=1877f2&color=fff" alt="Avatar" class="avatar avatar-sm">
+                            <input type="text" placeholder="Write a comment...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="post fade-in">
+                    <div class="post-header">
+                        <img src="https://ui-avatars.com/api/?name=Ella+Noela&background=42b72a&color=fff" alt="Ella Noela" class="avatar">
+                        <div>
+                            <div class="post-author">Ella Noela</div>
+                            <div class="post-time">4 hours ago</div>
+                        </div>
+                        <span style="margin-left: auto; color: var(--text-secondary); cursor: pointer;">⋯</span>
+                    </div>
+                    <div class="post-content">
+                        <p>Beautiful sunset today!  Nature never fails to amaze me. #grateful #naturelover</p>
+                    </div>
+                    <div class="post-stats">
+                        <span> 15 likes</span>
+                        <span> 4 comments</span>
+                        <span> 2 shares</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="toggleLike(this)"> Like</button>
+                        <button class="action-btn" onclick="toggleComments(this)"> Comment</button>
+                        <button class="action-btn">↗Share</button>
+                    </div>
+                    <div class="comments-section" style="display: none; margin-top: 12px;">
+                        <div class="comment">
+                            <img src="https://ui-avatars.com/api/?name=Emma+Leo&background=1877f2&color=fff" alt="Emma Leo" class="avatar avatar-sm">
+                            <div class="comment-body">
+                                <div class="comment-author">Emma Leo</div>
+                                <div class="comment-text">Stunning! Where is this?</div>
+                                <div class="comment-time">3 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="comment-input">
+                            <img src="https://ui-avatars.com/api/?name=Emma+Leo&background=1877f2&color=fff" alt="Avatar" class="avatar avatar-sm">
+                            <input type="text" placeholder="Write a comment...">
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar" style="width: 280px;">
+                <div class="card">
+                    <h4 style="margin-bottom: 12px;">Friend Suggestions</h4>
+                    <div class="friend-suggestion" style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                        <img src="https://ui-avatars.com/api/?name=Sarah+Wilson&background=f39c12&color=fff" alt="Sarah" class="avatar">
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">Sarah Wilson</div>
+                            <div style="font-size: 0.8125rem; color: var(--text-secondary);">3 mutual friends</div>
+                        </div>
+                        <button class="btn btn-primary btn-sm">Add</button>
+                    </div>
+                    <div class="friend-suggestion" style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                        <img src="https://ui-avatars.com/api/?name=Tom+Brown&background=2ecc71&color=fff" alt="Tom" class="avatar">
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">Tom Brown</div>
+                            <div style="font-size: 0.8125rem; color: var(--text-secondary);">2 mutual friends</div>
+                        </div>
+                        <button class="btn btn-primary btn-sm">Add</button>
+                    </div>
+                    <div class="friend-suggestion" style="display: flex; align-items: center; gap: 12px;">
+                        <img src="https://ui-avatars.com/api/?name=Emily+Davis&background=9b59b6&color=fff" alt="Emily" class="avatar">
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">Emily Davis</div>
+                            <div style="font-size: 0.8125rem; color: var(--text-secondary);">5 mutual friends</div>
+                        </div>
+                        <button class="btn btn-primary btn-sm">Add</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 16px;">
+                    <h4 style="margin-bottom: 12px;">Trending Topics</h4>
+                    <div style="margin-bottom: 8px; padding: 8px; border-radius: var(--radius); transition: var(--transition); cursor: pointer;">
+                        <div style="font-weight: 500;">#WebDevelopment</div>
+                        <div style="font-size: 0.8125rem; color: var(--text-secondary);">1.2K posts</div>
+                    </div>
+                    <div style="margin-bottom: 8px; padding: 8px; border-radius: var(--radius); transition: var(--transition); cursor: pointer;">
+                        <div style="font-weight: 500;">#TechTutorials</div>
+                        <div style="font-size: 0.8125rem; color: var(--text-secondary);">856 posts</div>
+                    </div>
+                    <div style="padding: 8px; border-radius: var(--radius); transition: var(--transition); cursor: pointer;">
+                        <div style="font-weight: 500;">#AIRevolution</div>
+                        <div style="font-size: 0.8125rem; color: var(--text-secondary);">624 posts</div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Toggle dropdown
+        function toggleDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            if (!event.target.closest('.dropdown')) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Toggle like
+        function toggleLike(button) {
+            button.classList.toggle('liked');
+            const icon = button.querySelector('.like-icon');
+            if (button.classList.contains('liked')) {
+                button.innerHTML = ' Liked';
+                button.classList.add('liked');
+            } else {
+                button.innerHTML = ' Like';
+                button.classList.remove('liked');
+            }
+        }
+
+        // Toggle comments
+        function toggleComments(button) {
+            const post = button.closest('.post');
+            const commentsSection = post.querySelector('.comments-section');
+            if (commentsSection.style.display === 'none') {
+                commentsSection.style.display = 'block';
+            } else {
+                commentsSection.style.display = 'none';
+            }
+        }
+
+        // Create post
+        document.querySelector('#postInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && this.value.trim()) {
+                alert('Post created: ' + this.value);
+                this.value = '';
+            }
+        });
+
+        // Comment input
+        document.querySelectorAll('.comment-input input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && this.value.trim()) {
+                    alert('Comment added: ' + this.value);
+                    this.value = '';
+                }
+            });
+        });
+
+        // Mobile sidebar toggle
+        console.log('KTU_Vibes loaded successfully! ');
+    </script>
+</body>
+</html>
